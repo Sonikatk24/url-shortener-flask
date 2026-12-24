@@ -1,0 +1,15 @@
+(the random 6-character code differs on every run)
+POST /api/shorten  (random code)
+  HTTP 201  code length = 6
+POST /api/shorten  (custom code 'myrepo')
+  HTTP 201  {"code": "myrepo", "short_url": "http://localhost/myrepo", "url": "https://github.com/Sonikatk24"}
+POST /api/shorten  (same custom code again)
+  HTTP 409  {"error": "custom_code already taken"}
+POST /api/shorten  (invalid url)
+  HTTP 400  {"error": "Provide a valid http(s) URL"}
+GET /myrepo  (x3 clicks)
+  HTTP 302  (redirect -> https://github.com/Sonikatk24)
+GET /api/stats/myrepo
+  clicks = 3, url = https://github.com/Sonikatk24
+GET /doesnotexist
+  HTTP 404  {"error": "Not found"}
